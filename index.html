@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Lilian: A Date Proposal 💙</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background: linear-gradient(135deg, #0a0a2a 0%, #0d1b3e 30%, #1a3a6a 100%);
+            color: #e0f0ff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Futuristic Header */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(16, 30, 66, 0.7);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 20, 80, 0.4);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(64, 156, 255, 0.2);
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #00b7ff, #409cff, #00b7ff, transparent);
+            animation: pulse-glow 2s infinite alternate;
+        }
+        
+        @keyframes pulse-glow {
+            0% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3.2rem;
+            font-weight: 900;
+            background: linear-gradient(to right, #00b7ff, #80d0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px rgba(0, 183, 255, 0.5);
+        }
+        
+        .subtitle {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.4rem;
+            color: #80d0ff;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+        
+        .name-highlight {
+            color: #00b7ff;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(0, 183, 255, 0.7);
+        }
+        
+        /* Message Boxes */
+        .message-box {
+            background: rgba(16, 30, 66, 0.6);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 25px 0;
+            box-shadow: 0 8px 25px rgba(0, 20, 80, 0.3);
+            border: 1px solid rgba(64, 156, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .message-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, #00b7ff, #0066cc);
+        }
+        
+        .message-box.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .message-box h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: #00b7ff;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .message-box h2 i {
+            margin-right: 10px;
+        }
+        
+        .message-box p {
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        /* Date Proposal Section - Highlighted */
+        .date-proposal {
+            background: rgba(10, 25, 70, 0.8);
+            border-radius: 20px;
+            padding: 40px 30px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0, 40, 120, 0.5);
+            border: 2px solid #00b7ff;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .date-proposal::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 183, 255, 0.1) 0%, transparent 70%);
+            z-index: 0;
+        }
+        
+        .date-proposal h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            text-align: center;
+            color: #80d0ff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(0, 183, 255, 0.7);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .date-proposal .subtitle {
+            text-align: center;
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            color: #b3e0ff;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .date-options {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin: 40px 0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .option-card {
+            background: rgba(20, 40, 90, 0.7);
+            border-radius: 15px;
+            padding: 30px;
+            flex: 1;
+            min-width: 280px;
+            max-width: 450px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 20, 80, 0.4);
+            border: 1px solid rgba(64, 156, 255, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .option-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 40, 120, 0.6);
+            border-color: #00b7ff;
+        }
+        
+        .option-card h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            color: #00b7ff;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .option-card h3 i {
+            margin-right: 10px;
+        }
+        
+        .option-card p {
+            margin-bottom: 15px;
+            color: #cce7ff;
+        }
+        
+        .highlight {
+            background: rgba(0, 183, 255, 0.1);
+            padding: 15px;
+            border-left: 4px solid #00b7ff;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        /* Instagram Feedback Section */
+        .instagram-section {
+            background: rgba(16, 30, 66, 0.6);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 40px 0;
+            text-align: center;
+            border: 1px solid rgba(64, 156, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .instagram-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 100%;
+            background: radial-gradient(circle at 30% 30%, rgba(188, 42, 141, 0.1) 0%, transparent 50%);
+            z-index: 0;
+        }
+        
+        .instagram-section h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            color: #80d0ff;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .instagram-section p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .instagram-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 8px 20px rgba(193, 53, 132, 0.4);
+            transition: all 0.3s ease;
+            margin: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .instagram-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(193, 53, 132, 0.6);
+        }
+        
+        .instagram-btn i {
+            margin-right: 10px;
+            font-size: 1.4rem;
+        }
+        
+        /* Interactive Elements */
+        .interactive {
+            text-align: center;
+            margin: 40px 0;
+        }
+        
+        .action-btn {
+            background: linear-gradient(to right, #0066cc, #00b7ff);
+            color: white;
+            border: none;
+            padding: 16px 40px;
+            font-size: 1.2rem;
+            font-family: 'Orbitron', sans-serif;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(0, 103, 204, 0.4);
+            transition: all 0.3s ease;
+            margin: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 103, 204, 0.6);
+        }
+        
+        .action-btn:active {
+            transform: translateY(0);
+        }
+        
+        .hidden-message {
+            display: none;
+            background: rgba(20, 40, 90, 0.8);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0, 20, 80, 0.4);
+            border: 1px solid rgba(64, 156, 255, 0.3);
+            text-align: center;
+        }
+        
+        /* Floating Elements */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .float-element {
+            position: absolute;
+            color: rgba(64, 156, 255, 0.15);
+            font-size: 24px;
+            animation: float 8s linear infinite;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.5;
+            }
+            90% {
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 30px;
+            color: #80b3ff;
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(64, 156, 255, 0.2);
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .date-proposal h2 {
+                font-size: 2rem;
+            }
+            
+            .message-box, .date-proposal, .instagram-section {
+                padding: 25px 20px;
+            }
+            
+            .date-options {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .option-card {
+                width: 100%;
+            }
+            
+            .action-btn, .instagram-btn {
+                padding: 14px 25px;
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .date-proposal h2 {
+                font-size: 1.8rem;
+            }
+            
+            .message-box h2 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* Special Effects */
+        .glow {
+            text-shadow: 0 0 10px #00b7ff, 0 0 20px #00b7ff;
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.7; }
+            50% { opacity: 1; }
+            100% { opacity: 0.7; }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements" id="floatingElements"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1 class="pulse">FOR LILIAN 💙</h1>
+            <p class="subtitle">A FUTURISTIC DATE PROPOSAL</p>
+            <p style="font-size: 1.2rem; margin-top: 15px;">Hey <span class="name-highlight">Lilian</span>, I have something important to ask you...</p>
+        </header>
+        
+        <!-- Opening Message -->
+        <section class="message-box" id="box1">
+            <h2><i class="fas fa-rocket"></i> Reconnecting in Style</h2>
+            <p>First, I know we haven't been connecting well lately, and I truly apologize for that. You're my bestie, and I miss our connection.</p>
+            <p>But instead of just saying sorry, I want to <span class="glow">do something about it</span>.</p>
+            <div class="highlight">
+                <p>So here's my idea: <strong>Let's make out... with adventure! 😉</strong></p>
+            </div>
+            <p>I want to take you on a proper date to reconnect and have some fun together.</p>
+        </section>
+        
+        <!-- The Date Proposal -->
+        <section class="date-proposal">
+            <h2>💙 DATE PROPOSAL 💙</h2>
+            <p class="subtitle">Choose Your Adventure, Lilian!</p>
+            
+            <div class="date-options">
+                <!-- Option 1: Town Date -->
+                <div class="option-card">
+                    <h3><i class="fas fa-city"></i> TOWN EXPERIENCE</h3>
+                    <p>Let's explore the town together! We could:</p>
+                    <ul style="text-align: left; padding-left: 20px; margin: 15px 0;">
+                        <li>Check out that new restaurant you mentioned</li>
+                        <li>Catch a movie and argue about it after</li>
+                        <li>Walk around downtown and find hidden spots</li>
+                        <li>End with dessert at that place with amazing cheesecake</li>
+                    </ul>
+                    <div class="highlight">
+                        <p><i class="fas fa-star"></i> Perfect for: Good food, great conversation, and making new memories in familiar places.</p>
+                    </div>
+                </div>
+                
+                <!-- Option 2: Adventure Date -->
+                <div class="option-card">
+                    <h3><i class="fas fa-mountain"></i> ADVENTURE EXPERIENCE</h3>
+                    <p>Let's get out of town and explore nature! We could:</p>
+                    <ul style="text-align: left; padding-left: 20px; margin: 15px 0;">
+                        <li>Hike to that scenic viewpoint</li>
+                        <li>Have a picnic with an amazing view</li>
+                        <li>Explore trails and take cool photos</li>
+                        <li>Watch the sunset from a special spot</li>
+                    </ul>
+                    <div class="highlight">
+                        <p><i class="fas fa-star"></i> Perfect for: Adventure, fresh air, beautiful scenery, and quality time away from everything.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <p style="text-align: center; font-size: 1.3rem; margin-top: 20px; color: #80d0ff;">
+                <i class="fas fa-heart"></i> Either way, the goal is <span class="glow">US TIME</span> to reconnect properly!
+            </p>
+        </section>
+        
+        <!-- Flirty/Funny Section -->
+        <section class="message-box" id="box2">
+            <h2><i class="fas fa-comment-dots"></i> Let's Be Honest...</h2>
+            <p>I miss your laugh, your takes on everything, and just being around you.</p>
+            <div class="highlight">
+                <p>And yes, I did say "make out" earlier... with adventure! But honestly, any time with you is a win in my book. 😊</p>
+            </div>
+            <p>Whether we're exploring the town or nature, what matters is we're together, reconnecting as besties.</p>
+        </section>
+        
+        <!-- Instagram Feedback Section -->
+        <section class="instagram-section">
+            <h3><i class="fab fa-instagram"></i> YOUR DECISION, LILIAN</h3>
+            <p>So here's how this works:</p>
+            <p style="font-size: 1.3rem; margin: 20px 0; color: #80d0ff;">
+                <strong>Check your Instagram DMs from me!</strong>
+            </p>
+            <p>I've sent you a poll/question where you can choose:</p>
+            <div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 15px; margin: 25px 0;">
+                <div style="background: rgba(0, 103, 204, 0.3); padding: 15px; border-radius: 10px; min-width: 200px;">
+                    <h4 style="color: #00b7ff;">OPTION 1</h4>
+                    <p>Town Date 🏙️</p>
+                </div>
+                <div style="background: rgba(0, 183, 255, 0.3); padding: 15px; border-radius: 10px; min-width: 200px;">
+                    <h4 style="color: #00b7ff;">OPTION 2</h4>
+                    <p>Adventure Date 🏞️</p>
+                </div>
+            </div>
+            <p>Just tap your choice in the Instagram poll, or message me your preference!</p>
+            
+            <a href="#" class="instagram-btn" id="instagramBtn">
+                <i class="fab fa-instagram"></i> Check Instagram for the Poll
+            </a>
+            
+            <p style="margin-top: 25px; font-style: italic;">
+                P.S. If you have a better date idea, just let me know! I'm down for whatever as long as it's with you.
+            </p>
+        </section>
+        
+        <!-- Closing Message -->
+        <section class="message-box" id="box3">
+            <h2><i class="fas fa-heart"></i> No Pressure, Just Hope</h2>
+            <p>Whatever you decide, I just want us to reconnect properly. You're important to me, and our friendship means everything.</p>
+            <p>So check your Instagram, give me your answer, and let's plan something awesome!</p>
+            <div class="highlight">
+                <p>Can't wait to see your choice and make some new memories together. 💙</p>
+            </div>
+        </section>
+        
+        <!-- Interactive Element -->
+        <section class="interactive">
+            <button class="action-btn" id="surpriseBtn">
+                <i class="fas fa-bolt"></i> CLICK FOR A SURPRISE MESSAGE
+            </button>
+            
+            <div class="hidden-message" id="surpriseMessage">
+                <h3 style="color: #00b7ff; margin-bottom: 15px;">Just Between Us... 💙</h3>
+                <p>Lilian, no matter which date option you pick, I'm just excited at the thought of spending quality time with you again.</p>
+                <p>Our friendship is special, and I'm committed to being a better friend.</p>
+                <p>So choose the adventure that calls to you, and let's make it happen!</p>
+                <p style="margin-top: 20px; font-family: 'Orbitron'; color: #80d0ff;">- Your Bestie 💙</p>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with <i class="fas fa-heart" style="color: #00b7ff;"></i> for Lilian in futuristic blue - her favorite color!</p>
+            <p>Friendship upgrade in progress... 💫</p>
+        </footer>
+    </div>
+
+    <script>
+        // Create floating elements
+        const floatingElements = document.getElementById('floatingElements');
+        const symbols = ['💙', '✦', '❖', '♡', '★', '⚡', '◇', '♬'];
+        
+        for (let i = 0; i < 25; i++) {
+            const element = document.createElement('div');
+            element.classList.add('float-element');
+            element.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+            element.style.left = Math.random() * 100 + 'vw';
+            element.style.animationDelay = Math.random() * 5 + 's';
+            element.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            floatingElements.appendChild(element);
+        }
+        
+        // Show message boxes on scroll
+        const messageBoxes = document.querySelectorAll('.message-box');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        messageBoxes.forEach(box => {
+            observer.observe(box);
+        });
+        
+        // Instagram button - simulate opening Instagram
+        document.getElementById('instagramBtn').addEventListener('click', function(e) {
+            e.preventDefault();
+            alert("Check your Instagram DMs from me! I've sent you a poll to choose your preferred date option. 💙\n\n(Town Date 🏙️ vs Adventure Date 🏞️)");
+            
+            // Highlight the date proposal section
+            document.querySelector('.date-proposal').style.boxShadow = '0 10px 40px rgba(0, 183, 255, 0.8)';
+            setTimeout(() => {
+                document.querySelector('.date-proposal').style.boxShadow = '0 10px 30px rgba(0, 40, 120, 0.5)';
+            }, 2000);
+        });
+        
+        // Surprise button
+        document.getElementById('surpriseBtn').addEventListener('click', function() {
+            const surpriseMessage = document.getElementById('surpriseMessage');
+            
+            if (surpriseMessage.style.display === 'block') {
+                surpriseMessage.style.display = 'none';
+                this.innerHTML = '<i class="fas fa-bolt"></i> CLICK FOR A SURPRISE MESSAGE';
+            } else {
+                surpriseMessage.style.display = 'block';
+                this.innerHTML = '<i class="fas fa-bolt"></i> HIDE SURPRISE MESSAGE';
+                
+                // Scroll to the message
+                surpriseMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+        });
+        
+        // Make the first message box visible immediately
+        window.addEventListener('load', function() {
+            document.getElementById('box1').classList.add('visible');
+            
+            // Make the date proposal stand out
+            setTimeout(() => {
+                document.querySelector('.date-proposal').style.transform = 'scale(1.02)';
+                document.querySelector('.date-proposal').style.transition = 'transform 0.5s ease';
+                
+                setTimeout(() => {
+                    document.querySelector('.date-proposal').style.transform = 'scale(1)';
+                }, 500);
+            }, 1000);
+        });
+        
+        // Add some interactive effects to the option cards
+        const optionCards = document.querySelectorAll('.option-card');
+        optionCards.forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.zIndex = '10';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.zIndex = '1';
+            });
+        });
+        
+        // Add click effect to buttons
+        const buttons = document.querySelectorAll('button, .instagram-btn');
+        buttons.forEach(button => {
+            button.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>
